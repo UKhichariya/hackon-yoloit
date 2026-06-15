@@ -1,0 +1,23 @@
+# CI for 3-Second Cart: install, lint, and build on every push/MR.
+# allow_failure keeps a missing/unconfigured runner from blocking the demo MR.
+stages:
+  - verify
+
+verify:
+  stage: verify
+  image: node:20-alpine
+  allow_failure: true
+  interruptible: true
+  cache:
+    key:
+      files:
+        - package.json
+    paths:
+      - node_modules/
+  script:
+    - npm install
+    - npm run lint
+    - npm run build
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH'

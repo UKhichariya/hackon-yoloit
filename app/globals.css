@@ -1,0 +1,65 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0f1115;
+  color: #e8eaed;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: inherit; }
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #febd69;
+  outline-offset: 2px;
+}
+
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+input::placeholder { color: #5f6368; }
+
+/* Lightweight fade-in for results so carts feel snappy and intentional. */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.18s ease-out; }
+
+/* Urgency badge styles for the Panic Score Interpreter. */
+.urgency-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.02em;
+}
+.urgency-emergency { background: #3a1414; color: #f87171; border: 1px solid #7f1d1d; }
+.urgency-urgent    { background: #34230f; color: #fb923c; border: 1px solid #7c3a12; }
+.urgency-express   { background: #11243a; color: #60a5fa; border: 1px solid #1d4e7f; }
+
+/* Pulsing highlight when urgency_mode is on. */
+@keyframes urgencyPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.45); }
+  70%  { box-shadow: 0 0 0 10px rgba(248, 113, 113, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0); }
+}
+.urgency-pulse {
+  border-radius: 14px;
+  padding: 4px;
+  animation: urgencyPulse 1.6s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .urgency-pulse { animation: none; }
+}
+
+/* Mobile polish */
+@media (max-width: 520px) {
+  main { padding: 28px 16px !important; }
+  h1 { font-size: 28px !important; }
+}
